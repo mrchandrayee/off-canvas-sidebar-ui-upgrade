@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Off-Canvas Sidebar UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>OFF-CANVAS SIDEBAR<br>UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+  <section class="showcase">
+    <article class="demo-stage basic-stage">
+      <h2>BASIC OFF-CANVAS SIDEBAR</h2>
+      <div class="demo-window basic-window">
+        <div class="demo-page basic-page">
+          <div class="demo-copy"><span>WELCOME</span><h3>Build Something Amazing.</h3><p>Simple ideas, beautifully built.</p><button class="demo-cta">Get Started</button></div>
+        </div>
+        <button class="rail-trigger basic-trigger" aria-label="Open basic menu"><span class="hamburger"><i></i><i></i><i></i></span></button>
+        <div class="basic-backdrop"></div>
+        <aside class="basic-sidebar" aria-label="Basic navigation">
+          <div class="sidebar-heading"><strong>Menu</strong><button class="close-basic" aria-label="Close menu">×</button></div>
+          <nav class="basic-nav">
+            <a href="#home" class="basic-link"><span>⌂</span>Home</a>
+            <a href="#about" class="basic-link"><span>♙</span>About Us</a>
+            <a href="#services" class="basic-link"><span>⚙</span>Services</a>
+            <a href="#blog" class="basic-link"><span>▤</span>Blog</a>
+            <a href="#contact" class="basic-link active"><span>✉</span>Contact Us</a>
+          </nav>
+        </aside>
+      </div>
+    </article>
+
+    <article class="demo-stage premium-stage">
+      <h2>PREMIUM OFF-CANVAS SIDEBAR</h2>
+      <div class="demo-window premium-window">
+        <div class="demo-page premium-page">
+          <div class="demo-copy"><span>DESIGN</span><h3>Make Ideas Come Alive.</h3><p>Modern solutions for creative teams.</p><button class="demo-cta">Explore More</button></div>
+        </div>
+        <button class="rail-trigger premium-trigger" aria-label="Open premium navigation"><span class="hamburger"><i></i><i></i><i></i></span></button>
+        <div class="premium-backdrop"></div>
+        <aside class="premium-sidebar" aria-label="Premium navigation" data-theme="light">
+          <nav class="sidebar-nav premium-nav">
+            <a href="#p-about" class="nav-item"><span class="nav-icon">♙</span><span class="nav-label">About Us</span></a>
+            <a href="#p-services" class="nav-item"><span class="nav-icon">⚙</span><span class="nav-label">Services</span></a>
+            <a href="#p-blog" class="nav-item"><span class="nav-icon">▤</span><span class="nav-label">Blog</span></a>
+            <a href="#p-contact" class="nav-item active"><span class="nav-icon">✉</span><span class="nav-label">Contact Us</span><span class="nav-arrow">›</span></a>
+            <button class="more-toggle" aria-expanded="true"><span class="nav-icon">▦</span><span class="nav-label">More</span><span class="more-arrow">⌃</span></button>
+            <div class="more-section">
+              <a href="#help" class="sub-item"><span>ⓘ</span>Help Center</a>
+              <a href="#privacy" class="sub-item"><span>♧</span>Privacy</a>
+              <a href="#settings" class="sub-item"><span>☷</span>Settings</a>
+            </div>
+          </nav>
+          <section class="theme-section">
+            <div class="section-label">APPEARANCE</div>
+            <div class="theme-row"><span class="sun-tile">☼</span><strong class="theme-name">Light Mode</strong><label class="theme-switch" aria-label="Toggle dark mode"><input type="checkbox" class="theme-checkbox"><span class="switch-track"><i></i></span></label></div>
+          </section>
+          <button class="profile-row">
+            <span class="profile-avatar">JD</span><span class="profile-info"><strong>John Doe</strong><small>Premium Member</small></span><span class="profile-more">···</span>
+          </button>
+        </aside>
+      </div>
+    </article>
+  </section>
+  <div class="code-showcase">
+    <div class="code-card">
+      <div class="code-title"><i></i><i></i><i></i><span>HTML</span></div>
+      <pre><code>&lt;div class="demo-stage premium-stage"&gt;
+  &lt;div class="premium-backdrop"&gt;&lt;/div&gt;
+  &lt;aside class="offcanvas premium-sidebar"
+    aria-label="Premium navigation"&gt;
+    &lt;div class="sidebar-header"&gt;...&lt;/div&gt;
+    &lt;nav class="sidebar-nav premium-nav"&gt;
+      &lt;a href="#" class="nav-item active"&gt;
+        &lt;span class="nav-icon"&gt;...&lt;/span&gt;
+        &lt;span class="nav-label"&gt;Home&lt;/span&gt;
+        &lt;i class="nav-arrow"&gt;...&lt;/i&gt;
+      &lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;div class="more-section"&gt;&lt;/div&gt;
+    &lt;div class="theme-section"&gt;&lt;/div&gt;
+    &lt;aside class="sidebar-profile"&gt;&lt;/aside&gt;
+  &lt;/aside&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+    <div class="code-card">
+      <div class="code-title"><i></i><i></i><i></i><span>CSS</span></div>
+      <pre><code>.premium-backdrop {
+  background: rgba(23, 27, 56, 0.5);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.premium-sidebar {
+  color: var(--side-text);
+  background: var(--side-bg);
+  scrollbar-color: #a9a9f5 transparent;
+  scrollbar-width: thin;
+  transition: transform 0.48s
+    cubic-bezier(0.16, 1, 0.3, 1), visibility 0.48s;
+}
+
+.offcanvas.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.premium-sidebar[data-theme="dark"] {
+  --side-bg: #151827;
+  --side-text: #f1f2ff;
+  --side-muted: #9b9db7;
+  --side-hover: #24253c;
+  --side-border: #2b3045;
+}</code></pre>
+    </div>
+    <div class="code-card js-card">
+      <div class="code-title"><i></i><i></i><i></i><span>JavaScript</span></div>
+      <pre><code>sidebar.classList.add("is-open");
+backdrop.classList.add("is-visible");
+sidebar.dataset.open = "true";
+trigger.setAttribute("aria-expanded", "true");</code></pre>
+    </div>
+  </div>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
